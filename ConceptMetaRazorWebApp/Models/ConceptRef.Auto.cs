@@ -115,7 +115,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Models
         [Required]
         [Display(Name = "Concept Ref Type")]
         [MaxLength(200)]
-        public ConceptRefType ConceptRefType { get; set; }
+        public ConceptRefType? ConceptRefType { get; set; }
 
         /// <summary>
         /// The ID of the ConceptPropertyFamily
@@ -245,12 +245,12 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Models
         [Display(Name = "Selector Type")]
         [MaxLength(200)]
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public SelectorType SelectorType { get; set; }
+        public SelectorType? SelectorType { get; set; }
 
         [Display(Name = "Relationship Type")]
         [MaxLength(200)]
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public RelationshipType RelationshipType { get; set; }
+        public RelationshipType? RelationshipType { get; set; }
 
         [Display(Name = "Output Explicit Xml Collection")]
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]

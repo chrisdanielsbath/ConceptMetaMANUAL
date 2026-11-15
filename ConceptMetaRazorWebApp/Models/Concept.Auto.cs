@@ -68,7 +68,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Models
 
         [Required]
         [Display(Name = "Concept Type")]
-        public ConceptType ConceptType { get; set; }
+        public ConceptType? ConceptType { get; set; }
 
         /// <summary>
         /// The ID of the DataType

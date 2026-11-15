@@ -124,7 +124,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Models
         [Display(Name = "Basic Data Type")]
         [MaxLength(200)]
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string BasicDataType { get; set; }
+        public BasicDataType? BasicDataType { get; set; }
 
         [Display(Name = "Min Length")]
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
