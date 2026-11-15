@@ -1,4 +1,5 @@
 @page "/Concepts/{conceptId:int}/Edit"
+@using ConceptMeta.ConceptMetaDb.RazorWebApp.Models
 @model ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.Concepts.EditModel
 
 @{
@@ -55,6 +56,8 @@
                 </select>
                 <span asp-validation-for="Concept.IsUpdatable" class="text-danger"></span>
             </div>
+@if (Model.Concept.ConceptType == ConceptType.Enumeration)
+{
             <h4>Enumeration Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.EnumerationKeyString" class="control-label"></label>
@@ -63,6 +66,10 @@
                 </select>
                 <span asp-validation-for="Concept.EnumerationKeyString" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.Enumeration 
+    || Model.Concept.ConceptType == ConceptType.DataType)
+{
             <h4>Data Type Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.DataTypeKeyString" class="control-label"></label>
@@ -71,6 +78,9 @@
                 </select>
                 <span asp-validation-for="Concept.DataTypeKeyString" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.Scalar)
+{
             <h4>Scalar Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.BasedOnConceptKeyString" class="control-label"></label>
@@ -122,6 +132,9 @@
                 <input asp-for="Concept.DatePrecision" class="form-control" />
                 <span asp-validation-for="Concept.DatePrecision" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.Object)
+{
             <h4>Object Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.DbSchemaName" class="control-label"></label>
@@ -174,6 +187,9 @@
                 <input asp-for="Concept.AlternateKeyName" class="form-control" />
                 <span asp-validation-for="Concept.AlternateKeyName" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.UniqueKey)
+{
             <h4>Unique Key Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.ReferencedConceptKeyString" class="control-label"></label>
@@ -189,6 +205,9 @@
                 </select>
                 <span asp-validation-for="Concept.ReferencedUniqueKeyKeyString" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.SubType)
+{
             <h4>Sub Type Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.SpecialisedConceptKeyString" class="control-label"></label>
@@ -208,6 +227,7 @@
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-conceptId="@Model.Concept.ConceptId">Cancel</a>
             </div>
+}
         </form>
     </div>
 </div>
