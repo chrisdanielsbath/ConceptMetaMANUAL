@@ -19,6 +19,13 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Concept.ConceptId" />
+@if (Model.Concept.ConceptType == ConceptType.DataType
+    || Model.Concept.ConceptType == ConceptType.Enumeration
+    || Model.Concept.ConceptType == ConceptType.Object
+    || Model.Concept.ConceptType == ConceptType.Scalar
+    || Model.Concept.ConceptType == ConceptType.UniqueKey
+    || Model.Concept.ConceptType == ConceptType.SubType)
+{
             <h4>Common Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.ConceptId" class="control-label"></label>
@@ -56,6 +63,7 @@
                 </select>
                 <span asp-validation-for="Concept.IsUpdatable" class="text-danger"></span>
             </div>
+}
 @if (Model.Concept.ConceptType == ConceptType.Enumeration)
 {
             <h4>Enumeration Properties</h4>
@@ -67,8 +75,8 @@
                 <span asp-validation-for="Concept.EnumerationKeyString" class="text-danger"></span>
             </div>
 }
-@if (Model.Concept.ConceptType == ConceptType.Enumeration 
-    || Model.Concept.ConceptType == ConceptType.DataType)
+@if (Model.Concept.ConceptType == ConceptType.DataType
+    || Model.Concept.ConceptType == ConceptType.Enumeration)
 {
             <h4>Data Type Properties</h4>
             <div class="form-group">
@@ -94,6 +102,9 @@
                 <input asp-for="Concept.ExampleValueAsString" class="form-control" />
                 <span asp-validation-for="Concept.ExampleValueAsString" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.Scalar)
+{
             <h4>String Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.MinLength" class="control-label"></label>
@@ -105,6 +116,9 @@
                 <input asp-for="Concept.MaxLength" class="form-control" />
                 <span asp-validation-for="Concept.MaxLength" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.Scalar)
+{
             <h4>Number Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.MinValue" class="control-label"></label>
@@ -126,6 +140,9 @@
                 <input asp-for="Concept.DecimalPlaces" class="form-control" />
                 <span asp-validation-for="Concept.DecimalPlaces" class="text-danger"></span>
             </div>
+}
+@if (Model.Concept.ConceptType == ConceptType.Scalar)
+{
             <h4>Date Properties</h4>
             <div class="form-group">
                 <label asp-for="Concept.DatePrecision" class="control-label"></label>
@@ -223,11 +240,11 @@
                 </select>
                 <span asp-validation-for="Concept.SpecialisedSubTypeKeyString" class="text-danger"></span>
             </div>
+}
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-conceptId="@Model.Concept.ConceptId">Cancel</a>
             </div>
-}
         </form>
     </div>
 </div>

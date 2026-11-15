@@ -19,6 +19,8 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ConceptUniqueKey.ConceptUniqueKeyId" />
+@if (true)
+{
             <h4>Common Properties</h4>
             <div class="form-group">
                 <label asp-for="ConceptUniqueKey.ConceptUniqueKeyId" class="control-label"></label>
@@ -37,6 +39,7 @@
                 <input asp-for="ConceptUniqueKey.UniqueKeyName" class="form-control" />
                 <span asp-validation-for="ConceptUniqueKey.UniqueKeyName" class="text-danger"></span>
             </div>
+}
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-conceptUniqueKeyId="@Model.ConceptUniqueKey.ConceptUniqueKeyId">Cancel</a>

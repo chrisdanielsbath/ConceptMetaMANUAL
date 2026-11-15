@@ -19,6 +19,8 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ConceptPropertyFamily.ConceptPropertyFamilyId" />
+@if (true)
+{
             <h4>Common Properties</h4>
             <div class="form-group">
                 <label asp-for="ConceptPropertyFamily.ConceptPropertyFamilyId" class="control-label"></label>
@@ -42,6 +44,7 @@
                 <input asp-for="ConceptPropertyFamily.SeqNo" class="form-control" />
                 <span asp-validation-for="ConceptPropertyFamily.SeqNo" class="text-danger"></span>
             </div>
+}
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-conceptPropertyFamilyId="@Model.ConceptPropertyFamily.ConceptPropertyFamilyId">Cancel</a>

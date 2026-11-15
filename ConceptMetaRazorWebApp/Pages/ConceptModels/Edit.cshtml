@@ -17,6 +17,8 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ConceptModel.ConceptModelId" />
+@if (true)
+{
             <h4>Core Properties</h4>
             <div class="form-group">
                 <label asp-for="ConceptModel.ConceptModelId" class="control-label"></label>
@@ -33,6 +35,7 @@
                 <input asp-for="ConceptModel.DefaultStringLength" class="form-control" />
                 <span asp-validation-for="ConceptModel.DefaultStringLength" class="text-danger"></span>
             </div>
+}
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-conceptModelId="@Model.ConceptModel.ConceptModelId">Cancel</a>

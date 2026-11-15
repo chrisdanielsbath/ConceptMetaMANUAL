@@ -1,4 +1,5 @@
 @page "/ConceptRefs/{conceptRefId:int}/Edit"
+@using ConceptMeta.ConceptMetaDb.RazorWebApp.Models
 @model ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptRefs.EditModel
 
 @{
@@ -19,6 +20,9 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ConceptRef.ConceptRefId" />
+@if (Model.ConceptRef.ConceptType == ConceptType.Scalar
+    || Model.ConceptRef.ConceptType == ConceptType.Object)
+{
             <h4>Common Properties</h4>
             <div class="form-group">
                 <label asp-for="ConceptRef.ConceptRefId" class="control-label"></label>
@@ -53,8 +57,15 @@
                 <span asp-validation-for="ConceptRef.ReferencedConceptValueString" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label asp-for="ConceptRef.ConceptType" class="control-label"></label>
+                <select asp-for="ConceptRef.ConceptType" class="form-control" asp-items="Model.ConceptTypeSL" disabled="disabled" >
+                    <option value="">None</option>
+                </select>
+                <span asp-validation-for="ConceptRef.ConceptType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
                 <label asp-for="ConceptRef.ConceptRefType" class="control-label"></label>
-                <select asp-for="ConceptRef.ConceptRefType" class="form-control" asp-items="Model.ConceptRefTypeSL" disabled="disabled" >
+                <select asp-for="ConceptRef.ConceptRefType" class="form-control" asp-items="Model.ConceptRefTypeSL" >
                     <option value="">None</option>
                 </select>
                 <span asp-validation-for="ConceptRef.ConceptRefType" class="text-danger"></span>
@@ -92,6 +103,9 @@
                 <input asp-for="ConceptRef.PropertySeq" class="form-control" />
                 <span asp-validation-for="ConceptRef.PropertySeq" class="text-danger"></span>
             </div>
+}
+@if (Model.ConceptRef.ConceptType == ConceptType.Scalar)
+{
             <h4>Scalar Properties</h4>
             <div class="form-group">
                 <label asp-for="ConceptRef.DbColumnName" class="control-label"></label>
@@ -169,6 +183,9 @@
                 <input asp-for="ConceptRef.ExampleValueAsString" class="form-control" />
                 <span asp-validation-for="ConceptRef.ExampleValueAsString" class="text-danger"></span>
             </div>
+}
+@if (Model.ConceptRef.ConceptType == ConceptType.Object)
+{
             <h4>Object Properties</h4>
             <div class="form-group">
                 <label asp-for="ConceptRef.ParentQualifier" class="control-label"></label>
@@ -278,6 +295,7 @@
                 <input asp-for="ConceptRef.ChildPropertyName" class="form-control" />
                 <span asp-validation-for="ConceptRef.ChildPropertyName" class="text-danger"></span>
             </div>
+}
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-conceptRefId="@Model.ConceptRef.ConceptRefId">Cancel</a>

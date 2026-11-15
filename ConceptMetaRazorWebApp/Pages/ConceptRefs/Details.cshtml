@@ -44,6 +44,10 @@
                 <input asp-for="ConceptRef.ReferencedConceptValueString" class="form-control" disabled="disabled" />
             </div>
             <div class="form-group">
+                <label asp-for="ConceptRef.ConceptType" class="control-label"></label>
+                <input asp-for="ConceptRef.ConceptType" class="form-control" disabled="disabled" />
+            </div>
+            <div class="form-group">
                 <label asp-for="ConceptRef.ConceptRefType" class="control-label"></label>
                 <input asp-for="ConceptRef.ConceptRefType" class="form-control" disabled="disabled" />
             </div>
@@ -211,6 +215,12 @@
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ConceptRef.PropertyDescription)
+        </dd>
+        <dt class="col-sm-10">
+            @Html.DisplayNameFor(model => model.ConceptRef.ConceptType)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ConceptRef.ConceptType)
         </dd>
         <dt class="col-sm-10">
             @Html.DisplayNameFor(model => model.ConceptRef.ConceptRefType)

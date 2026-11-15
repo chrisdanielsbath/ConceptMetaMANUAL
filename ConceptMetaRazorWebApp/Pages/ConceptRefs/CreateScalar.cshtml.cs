@@ -53,6 +53,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptRefs
         private RazorModels.Concept Concept { get; set; }
         public SelectList ConceptSL { get; private set; }
         public SelectList PropertyFamilySL { get; private set; }
+        public SelectList ConceptTypeSL { get; private set; }
         public SelectList ConceptRefTypeSL { get; private set; }
         public SelectList IsPropagatingSL { get; private set; }
         public SelectList IsIdentitySL { get; private set; }
@@ -252,6 +253,24 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptRefs
                     "ValueString");
             }
 
+            // setup ConceptTypeSL
+            if (isPostback)
+            {
+                ConceptTypeSL = new SelectList(
+                    _enumContext.ConceptTypeSet.GetNewDropdownOptions(),
+                    "PkString",
+                    "ValueString",
+                    ConceptRef.ConceptType);
+            }
+            else
+            {
+                ConceptTypeSL = new SelectList(
+                    _enumContext.ConceptTypeSet.GetNewDropdownOptions(),
+                    "PkString",
+                    "ValueString",
+                    "Scalar"); // ensure the "Scalar" entry is selected
+            }
+
             // setup ConceptRefTypeSL
             if (isPostback)
             {
@@ -266,8 +285,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptRefs
                 ConceptRefTypeSL = new SelectList(
                     _enumContext.ConceptRefTypeSet.GetNewDropdownOptions(),
                     "PkString",
-                    "ValueString",
-                    "Scalar"); // ensure the "Scalar" entry is selected
+                    "ValueString");
             }
 
             // setup IsPropagatingSL

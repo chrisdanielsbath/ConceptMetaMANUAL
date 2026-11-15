@@ -20,6 +20,8 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ConceptUniqueKeyPropertyFamilyRef.ConceptUniqueKeyPropertyFamilyRefId" />
+@if (true)
+{
             <h4>Common Properties</h4>
             <div class="form-group">
                 <label asp-for="ConceptUniqueKeyPropertyFamilyRef.ConceptUniqueKeyPropertyFamilyRefId" class="control-label"></label>
@@ -45,6 +47,7 @@
                 <input asp-for="ConceptUniqueKeyPropertyFamilyRef.SeqNo" class="form-control" />
                 <span asp-validation-for="ConceptUniqueKeyPropertyFamilyRef.SeqNo" class="text-danger"></span>
             </div>
+}
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-conceptUniqueKeyPropertyFamilyRefId="@Model.ConceptUniqueKeyPropertyFamilyRef.ConceptUniqueKeyPropertyFamilyRefId">Cancel</a>

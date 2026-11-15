@@ -1,4 +1,5 @@
 @page "/DataTypes/{dataTypeId:int}/Edit"
+@using ConceptMeta.ConceptMetaDb.RazorWebApp.Models
 @model ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.DataTypes.EditModel
 
 @{
@@ -18,6 +19,14 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="DataType.DataTypeId" />
+@if (Model.DataType.BasicDataType == BasicDataType.Binary
+    || Model.DataType.BasicDataType == BasicDataType.Boolean
+    || Model.DataType.BasicDataType == BasicDataType.Integer
+    || Model.DataType.BasicDataType == BasicDataType.Date
+    || Model.DataType.BasicDataType == BasicDataType.Decimal
+    || Model.DataType.BasicDataType == BasicDataType.String
+    || Model.DataType.BasicDataType == BasicDataType.Xml)
+{
             <h4>Core Properties</h4>
             <div class="form-group">
                 <label asp-for="DataType.DataTypeId" class="control-label"></label>
@@ -48,6 +57,15 @@
                 </select>
                 <span asp-validation-for="DataType.BasicDataType" class="text-danger"></span>
             </div>
+}
+@if (Model.DataType.BasicDataType == BasicDataType.Binary
+    || Model.DataType.BasicDataType == BasicDataType.Boolean
+    || Model.DataType.BasicDataType == BasicDataType.Integer
+    || Model.DataType.BasicDataType == BasicDataType.Date
+    || Model.DataType.BasicDataType == BasicDataType.Decimal
+    || Model.DataType.BasicDataType == BasicDataType.String
+    || Model.DataType.BasicDataType == BasicDataType.Xml)
+{
             <h4>Database Properties</h4>
             <div class="form-group">
                 <label asp-for="DataType.SqlServerDataType" class="control-label"></label>
@@ -74,6 +92,15 @@
                 <input asp-for="DataType.ErsDataType" class="form-control" />
                 <span asp-validation-for="DataType.ErsDataType" class="text-danger"></span>
             </div>
+}
+@if (Model.DataType.BasicDataType == BasicDataType.Binary
+    || Model.DataType.BasicDataType == BasicDataType.Boolean
+    || Model.DataType.BasicDataType == BasicDataType.Integer
+    || Model.DataType.BasicDataType == BasicDataType.Date
+    || Model.DataType.BasicDataType == BasicDataType.Decimal
+    || Model.DataType.BasicDataType == BasicDataType.String
+    || Model.DataType.BasicDataType == BasicDataType.Xml)
+{
             <h4>Language Properties</h4>
             <div class="form-group">
                 <label asp-for="DataType.DotNetDataType" class="control-label"></label>
@@ -110,6 +137,11 @@
                 <input asp-for="DataType.OpenApiFormat" class="form-control" />
                 <span asp-validation-for="DataType.OpenApiFormat" class="text-danger"></span>
             </div>
+}
+@if (Model.DataType.BasicDataType == BasicDataType.Binary
+    || Model.DataType.BasicDataType == BasicDataType.String
+    || Model.DataType.BasicDataType == BasicDataType.Xml)
+{
             <h4>String Properties</h4>
             <div class="form-group">
                 <label asp-for="DataType.MinLength" class="control-label"></label>
@@ -128,6 +160,10 @@
                 </select>
                 <span asp-validation-for="DataType.HasLength" class="text-danger"></span>
             </div>
+}
+@if (Model.DataType.BasicDataType == BasicDataType.Integer
+    || Model.DataType.BasicDataType == BasicDataType.Decimal)
+{
             <h4>Number Properties</h4>
             <div class="form-group">
                 <label asp-for="DataType.MinValue" class="control-label"></label>
@@ -146,6 +182,9 @@
                 </select>
                 <span asp-validation-for="DataType.HasIdentity" class="text-danger"></span>
             </div>
+}
+@if (Model.DataType.BasicDataType == BasicDataType.Decimal)
+{
             <h4>Decimal Properties</h4>
             <div class="form-group">
                 <label asp-for="DataType.TotalDigits" class="control-label"></label>
@@ -171,6 +210,9 @@
                 </select>
                 <span asp-validation-for="DataType.HasDecimalPlaces" class="text-danger"></span>
             </div>
+}
+@if (Model.DataType.BasicDataType == BasicDataType.Date)
+{
             <h4>Date Properties</h4>
             <div class="form-group">
                 <label asp-for="DataType.DatePrecision" class="control-label"></label>
@@ -184,6 +226,7 @@
                 </select>
                 <span asp-validation-for="DataType.HasDatePrecision" class="text-danger"></span>
             </div>
+}
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
                 <a asp-page="Details" asp-route-dataTypeId="@Model.DataType.DataTypeId">Cancel</a>

@@ -53,6 +53,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptRefs
         private RazorModels.Concept Concept { get; set; }
         public SelectList ConceptSL { get; private set; }
         public SelectList PropertyFamilySL { get; private set; }
+        public SelectList ConceptTypeSL { get; private set; }
         public SelectList ConceptRefTypeSL { get; private set; }
         public SelectList SelectorTypeSL { get; private set; }
         public SelectList RelationshipTypeSL { get; private set; }
@@ -252,6 +253,23 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptRefs
             {
                 PropertyFamilySL = new SelectList(
                     await propertyFamilyQuery.ToListAsync<RazorModels.ConceptPropertyFamily>(),
+                    "PkString",
+                    "ValueString");
+            }
+
+            // setup ConceptTypeSL
+            if (isPostback)
+            {
+                ConceptTypeSL = new SelectList(
+                    _enumContext.ConceptTypeSet.GetNewDropdownOptions(),
+                    "PkString",
+                    "ValueString",
+                    ConceptRef.ConceptType);
+            }
+            else
+            {
+                ConceptTypeSL = new SelectList(
+                    _enumContext.ConceptTypeSet.GetNewDropdownOptions(),
                     "PkString",
                     "ValueString");
             }
