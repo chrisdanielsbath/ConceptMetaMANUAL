@@ -386,8 +386,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             IEnumerable<BlueprintModels.Concept> conceptsToAdd =
                 conceptModel_Concepts_ItemsToAdd
                     .Where(concept => 
-                        String.IsNullOrEmpty(concept.BasedOnConceptName)
+                        String.IsNullOrEmpty(concept.ModelName)
+                        && String.IsNullOrEmpty(concept.BasedOnConceptName)
+                        && String.IsNullOrEmpty(concept.ModelName)
                         && String.IsNullOrEmpty(concept.ReferencedConceptName)
+                        && String.IsNullOrEmpty(concept.ModelName)
                         && String.IsNullOrEmpty(concept.SpecialisedConceptName))
                     .Union(moreConceptsToAdd)
                     .ToList();
@@ -420,7 +423,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                                 )
                                 && !String.IsNullOrEmpty(concept.ModelName)
                                 && !String.IsNullOrEmpty(concept.BasedOnConceptName)
-                                && newConceptTags.Contains(concept.ModelName + "|" + concept.BasedOnConceptName)
+                                && newlyAddedConceptTags.Contains(concept.ModelName + "|" + concept.BasedOnConceptName)
                             )
                             ||
                             (
@@ -429,7 +432,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                                 )
                                 && !String.IsNullOrEmpty(concept.ModelName)
                                 && !String.IsNullOrEmpty(concept.ReferencedConceptName)
-                                && newConceptTags.Contains(concept.ModelName + "|" + concept.ReferencedConceptName)
+                                && newlyAddedConceptTags.Contains(concept.ModelName + "|" + concept.ReferencedConceptName)
                             )
                             ||
                             (
@@ -438,7 +441,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                                 )
                                 && !String.IsNullOrEmpty(concept.ModelName)
                                 && !String.IsNullOrEmpty(concept.SpecialisedConceptName)
-                                && newConceptTags.Contains(concept.ModelName + "|" + concept.SpecialisedConceptName)
+                                && newlyAddedConceptTags.Contains(concept.ModelName + "|" + concept.SpecialisedConceptName)
                             )
                         )
                         .ToList();
