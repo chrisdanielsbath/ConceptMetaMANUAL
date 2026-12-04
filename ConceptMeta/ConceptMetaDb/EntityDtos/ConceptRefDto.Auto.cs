@@ -43,6 +43,9 @@ namespace ConceptMeta.ConceptMetaDb.EntityDtos
         public int ReferencedConceptId { get; set; }
 
         [DataMember]
+        public string ConceptType { get; set; }
+
+        [DataMember]
         public string ConceptRefType { get; set; }
 
         /// <summary>

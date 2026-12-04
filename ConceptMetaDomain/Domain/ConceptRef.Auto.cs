@@ -56,6 +56,9 @@ namespace ConceptMeta.Domain
         public string ReferencedConceptName { get; set; }
 
         [DataMember]
+        public string ConceptType { get; set; }
+
+        [DataMember]
         public string ConceptRefType { get; set; }
 
         /// <summary>

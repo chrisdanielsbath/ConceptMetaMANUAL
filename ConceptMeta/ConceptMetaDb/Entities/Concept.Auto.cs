@@ -60,6 +60,7 @@ namespace ConceptMeta.ConceptMetaDb.Entities
 
         [Required]
         [Display(Name = "Concept Type")]
+        [MaxLength(200)]
         public string ConceptType { get; set; }
 
         /// <summary>
