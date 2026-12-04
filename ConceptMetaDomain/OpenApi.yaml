@@ -130,6 +130,7 @@ components:
           'nullable': true
         ConceptType: 
           type: string
+          maxLength: 200
           enum: 
             - DataType
             - Enumeration
@@ -299,6 +300,7 @@ components:
     ConceptRef: 
       required: 
         - ReferencedConceptName
+        - ConceptType
         - ConceptRefType
       type: object
       description: A field or relationship
@@ -315,6 +317,17 @@ components:
           type: string
           description: The ConceptName value for the Referenced Concept
           maxLength: 200
+          'nullable': false
+        ConceptType: 
+          type: string
+          maxLength: 200
+          enum: 
+            - DataType
+            - Enumeration
+            - Object
+            - Scalar
+            - UniqueKey
+            - SubType
           'nullable': false
         ConceptRefType: 
           type: string

@@ -68,6 +68,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Models
 
         [Required]
         [Display(Name = "Concept Type")]
+        [MaxLength(200)]
         public ConceptType? ConceptType { get; set; }
 
         /// <summary>
