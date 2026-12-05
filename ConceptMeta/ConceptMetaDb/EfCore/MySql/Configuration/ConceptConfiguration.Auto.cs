@@ -55,7 +55,7 @@ namespace ConceptMeta.ConceptMetaDb.EfCore.MySql.Configuration
             // configure ConceptType property
             builder.Property(entity => entity.ConceptType).IsRequired()
                     .HasColumnName("ConceptType")
-                    .HasColumnType("varchar");
+                    .HasColumnType("varchar(200)");
 
             // configure DataTypeId property
             builder.Property(entity => entity.DataTypeId).IsRequired(false)

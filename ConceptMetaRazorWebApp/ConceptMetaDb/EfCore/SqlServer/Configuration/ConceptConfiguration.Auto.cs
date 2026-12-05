@@ -54,7 +54,7 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.ConceptMetaDb.EfCore.SqlServer.C
             // configure ConceptType property
             builder.Property(entity => entity.ConceptType).IsRequired()
                     .HasColumnName("ConceptType")
-                    .HasColumnType("nvarchar(max)");
+                    .HasColumnType("nvarchar(200)");
 
             // configure DataTypeId property
             builder.Property(entity => entity.DataTypeId).IsRequired(false)

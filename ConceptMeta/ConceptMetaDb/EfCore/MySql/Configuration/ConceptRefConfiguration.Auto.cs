@@ -57,6 +57,11 @@ namespace ConceptMeta.ConceptMetaDb.EfCore.MySql.Configuration
                     .HasColumnName("ReferencedConceptId")
                     .HasColumnType("int");
 
+            // configure ConceptType property
+            builder.Property(entity => entity.ConceptType).IsRequired()
+                    .HasColumnName("ConceptType")
+                    .HasColumnType("varchar(200)");
+
             // configure ConceptRefType property
             builder.Property(entity => entity.ConceptRefType).IsRequired()
                     .HasColumnName("ConceptRefType")

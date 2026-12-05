@@ -423,7 +423,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                                 )
                                 && !String.IsNullOrEmpty(concept.ModelName)
                                 && !String.IsNullOrEmpty(concept.BasedOnConceptName)
-                                && newlyAddedConceptTags.Contains(concept.ModelName + "|" + concept.BasedOnConceptName)
+                                && newConceptTags.Contains(concept.ModelName + "|" + concept.BasedOnConceptName)
                             )
                             ||
                             (
@@ -432,7 +432,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                                 )
                                 && !String.IsNullOrEmpty(concept.ModelName)
                                 && !String.IsNullOrEmpty(concept.ReferencedConceptName)
-                                && newlyAddedConceptTags.Contains(concept.ModelName + "|" + concept.ReferencedConceptName)
+                                && newConceptTags.Contains(concept.ModelName + "|" + concept.ReferencedConceptName)
                             )
                             ||
                             (
@@ -441,7 +441,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                                 )
                                 && !String.IsNullOrEmpty(concept.ModelName)
                                 && !String.IsNullOrEmpty(concept.SpecialisedConceptName)
-                                && newlyAddedConceptTags.Contains(concept.ModelName + "|" + concept.SpecialisedConceptName)
+                                && newConceptTags.Contains(concept.ModelName + "|" + concept.SpecialisedConceptName)
                             )
                         )
                         .ToList();
