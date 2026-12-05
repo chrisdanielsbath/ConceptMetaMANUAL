@@ -890,8 +890,9 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToRemove);
 
-            // perform additions for Concepts (Level 3) (we'll handle updates later)
+            // perform additions and updates for Concepts (Level 3) 
             ConceptRepository.AddSterilisedRange(conceptModel_Concepts_ItemsToAdd);
+            ConceptRepository.UpdateSterilisedRange(conceptModel_Concepts_ItemsToUpdate1);
 
             //-------
             // Save Level 3
@@ -912,12 +913,6 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
 
             // propagate newly allocated keys of Level 3 items to child objects
             PropagateConceptsKeys(newConceptModelAggregates);
-
-            // perform updates for Concepts (Level 3)
-            ConceptRepository.UpdateSterilisedRange(conceptModel_Concepts_ItemsToUpdate1);
-
-            // re-save the changes to Level 3 objects
-            DbUnitOfWork.SaveChanges();
 
             //-------
             // Handle Level 4 PRE SAVE
@@ -1508,8 +1503,9 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToRemove);
 
-            // perform additions for Concepts (Level 3) (we'll handle updates later)
+            // perform additions and updates for Concepts (Level 3)
             ConceptRepository.AddSterilisedRange(conceptModel_Concepts_ItemsToAdd);
+            await ConceptRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_ItemsToUpdate1);
             
             //-------
             // Save Level 3
@@ -1530,12 +1526,6 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
 
             // propagate newly allocated keys of Level 3 items to child objects
             PropagateConceptsKeys(newConceptModelAggregates);
-
-            // perform updates for Concepts (Level 3)
-            await ConceptRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_ItemsToUpdate1);
-
-            // re-save the changes to Level 3 objects
-            await DbUnitOfWork.SaveChangesAsync();
 
             //-------
             // Handle Level 4 PRE SAVE
