@@ -24,6 +24,9 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptModels
         // the database context from which entities will be retrieved
         private readonly ConceptMetaDbModelsContext _context;
 
+        // the unit of work from which domain objects will be retrieved
+        private readonly IConceptMetaDbDomainUnitOfWork _domainUnitOfWork;
+
         #endregion
 
         #region Constructors
@@ -32,9 +35,13 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptModels
         /// creates a new instance of the DeleteModel class for the ConceptModel entity
         /// </summary>
         /// <param name="context">the database context from which entities will be retrieved</param>
-        public DeleteModel(ConceptMetaDbModelsContext context)
+        /// <param name="domainUnitOfWork">the unit of work from which domain objects will be retrieved</param>
+        public DeleteModel(
+            ConceptMetaDbModelsContext context,
+            IConceptMetaDbDomainUnitOfWork domainUnitOfWork)
         {
             _context = context;
+            _domainUnitOfWork = domainUnitOfWork;
         }
 
         #endregion
@@ -73,12 +80,19 @@ namespace ConceptMeta.ConceptMetaDb.RazorWebApp.Pages.ConceptModels
                return NotFound();
             }
 
-            ConceptModel = await _context.ConceptModels.FindAsync(conceptModelId);
+            string modelName = (await _context.ConceptModels
+                .AsNoTracking()
+                .FirstOrDefaultAsync(conceptModel =>
+                        (conceptModel.ConceptModelId == conceptModelId)))
+                .ModelName;
 
-            if (ConceptModel != null)
+            Domain.ConceptModel domainConceptModel = await _domainUnitOfWork.ConceptModels
+                .GetByModelNameAsync(modelName);
+
+            if (domainConceptModel != null)
             {
-                _context.ConceptModels.Remove(ConceptModel);
-                await _context.SaveChangesAsync();
+                _domainUnitOfWork.ConceptModels.Remove(domainConceptModel);
+                await _domainUnitOfWork.SaveChangesAsync();
             }
 
             return RedirectToPage("./Index", new {  });
