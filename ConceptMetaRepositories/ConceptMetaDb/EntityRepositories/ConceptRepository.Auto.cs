@@ -184,7 +184,13 @@ namespace ConceptMeta.ConceptMetaDb.EntityRepositories
         protected override bool EntityHasReferencesToChildObjects(DbEntities.Concept concept)
         {
             return
-                (concept.ReferencedUniqueKey != null)
+                (concept.BasedOnConcept != null)
+                || (concept.BasedOnConceptId != default && concept.BasedOnConceptId != null)
+                || (concept.ReferencedConcept != null)
+                || (concept.ReferencedConceptId != default && concept.ReferencedConceptId != null)
+                || (concept.SpecialisedConcept != null)
+                || (concept.SpecialisedConceptId != default && concept.SpecialisedConceptId != null)
+                || (concept.ReferencedUniqueKey != null)
                 || (concept.ReferencedConceptUniqueKeyId != default && concept.ReferencedConceptUniqueKeyId != null)
                 || (concept.SpecialisedSubType != null)
                 || (concept.SpecialisedConceptSubTypeId != default && concept.SpecialisedConceptSubTypeId != null);
@@ -210,6 +216,12 @@ namespace ConceptMeta.ConceptMetaDb.EntityRepositories
                 CopyNonPkFields(concept, sterilisedEntity);
 
                 // now sterilise it
+                sterilisedEntity.BasedOnConcept = null;
+                sterilisedEntity.BasedOnConceptId = default;
+                sterilisedEntity.ReferencedConcept = null;
+                sterilisedEntity.ReferencedConceptId = default;
+                sterilisedEntity.SpecialisedConcept = null;
+                sterilisedEntity.SpecialisedConceptId = default;
                 sterilisedEntity.ReferencedUniqueKey = null;
                 sterilisedEntity.ReferencedConceptUniqueKeyId = default;
                 sterilisedEntity.SpecialisedSubType = null;
