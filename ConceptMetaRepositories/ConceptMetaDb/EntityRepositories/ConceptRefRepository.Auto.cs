@@ -109,6 +109,7 @@ namespace ConceptMeta.ConceptMetaDb.EntityRepositories
             to.PropertyName = from.PropertyName;
             to.PropertyDescription = from.PropertyDescription;
             to.ReferencedConceptId = from.ReferencedConceptId;
+            to.ConceptType = from.ConceptType;
             to.ConceptRefType = from.ConceptRefType;
             to.ConceptPropertyFamilyId = from.ConceptPropertyFamilyId;
             to.IsPropagating = from.IsPropagating;
