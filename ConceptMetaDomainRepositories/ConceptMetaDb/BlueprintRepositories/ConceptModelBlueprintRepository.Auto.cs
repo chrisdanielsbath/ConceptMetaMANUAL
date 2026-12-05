@@ -744,9 +744,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptModel> conceptModel_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptModel> conceptModel_ItemsToRemove);
 
-            // perform additions and updates for ConceptModel (Aggregate Root)
+            // perform sterile additions and updates for ConceptModel (Aggregate Root) - extra keys will be added in a later pass where appropriate
             AddSterilisedRange(conceptModel_ItemsToAdd);
             UpdateSterilisedRange(conceptModel_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            UpdateSterilisedRange(conceptModel_ItemsToRemove);
 
             //-------
             // Save Level 0
@@ -759,12 +761,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 0 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 0 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            PopulateConceptModelKeys(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 0 items to child objects
             PropagateConceptModelKeys(newConceptModelAggregates);
 
@@ -786,9 +783,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.DataType> conceptModel_DataTypes_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.DataType> conceptModel_DataTypes_ItemsToRemove);
 
-            // perform additions and updates for DataTypes (Level 1)
+            // perform sterile additions and updates for DataTypes (Level 1) - extra keys will be added in a later pass where appropriate
             DataTypeRepository.AddSterilisedRange(conceptModel_DataTypes_ItemsToAdd);
             DataTypeRepository.UpdateSterilisedRange(conceptModel_DataTypes_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            DataTypeRepository.UpdateSterilisedRange(conceptModel_DataTypes_ItemsToRemove);
 
             //-------
             // Save Level 1
@@ -801,12 +800,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 1 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 1 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            PopulateDataTypesKeys(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 1 items to child objects
             PropagateDataTypesKeys(newConceptModelAggregates);
 
@@ -828,9 +822,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Enumeration> conceptModel_Enumerations_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Enumeration> conceptModel_Enumerations_ItemsToRemove);
 
-            // perform additions and updates for Enumerations (Level 2)
+            // perform sterile additions and updates for Enumerations (Level 2) - extra keys will be added in a later pass where appropriate
             EnumerationRepository.AddSterilisedRange(conceptModel_Enumerations_ItemsToAdd);
             EnumerationRepository.UpdateSterilisedRange(conceptModel_Enumerations_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            EnumerationRepository.UpdateSterilisedRange(conceptModel_Enumerations_ItemsToRemove);
 
             //-------
             // Save Level 2
@@ -843,12 +839,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 2 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 2 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            PopulateEnumerationsKeys(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 2 items to child objects
             PropagateEnumerationsKeys(newConceptModelAggregates);
 
@@ -872,9 +863,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.EnumerationMember> conceptModel_Enumerations_EnumeratedValues_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.EnumerationMember> conceptModel_Enumerations_EnumeratedValues_ItemsToRemove);
 
-            // perform additions and updates for Enumerations.EnumeratedValues (Level 3)
+            // perform sterile additions and updates for Enumerations.EnumeratedValues (Level 3) - extra keys will be added in a later pass where appropriate
             EnumerationMemberRepository.AddSterilisedRange(conceptModel_Enumerations_EnumeratedValues_ItemsToAdd);
             EnumerationMemberRepository.UpdateSterilisedRange(conceptModel_Enumerations_EnumeratedValues_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            EnumerationMemberRepository.UpdateSterilisedRange(conceptModel_Enumerations_EnumeratedValues_ItemsToRemove);
 
             // populate keys for Concepts (Level 3)
             PopulateConceptsKeys(newConceptModelAggregates);
@@ -890,9 +883,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToRemove);
 
-            // perform additions and updates for Concepts (Level 3) 
+            // perform sterile additions and updates for Concepts (Level 3) - extra keys will be added in a later pass where appropriate
             ConceptRepository.AddSterilisedRange(conceptModel_Concepts_ItemsToAdd);
             ConceptRepository.UpdateSterilisedRange(conceptModel_Concepts_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            ConceptRepository.UpdateSterilisedRange(conceptModel_Concepts_ItemsToRemove);
 
             //-------
             // Save Level 3
@@ -905,12 +900,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 3 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 3 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            PopulateConceptsKeys(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 3 items to child objects
             PropagateConceptsKeys(newConceptModelAggregates);
 
@@ -934,9 +924,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Include> conceptModel_Concepts_Includes_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Include> conceptModel_Concepts_Includes_ItemsToRemove);
 
-            // perform additions and updates for Concepts.Includes (Level 4)
+            // perform sterile additions and updates for Concepts.Includes (Level 4) - extra keys will be added in a later pass where appropriate
             IncludeRepository.AddSterilisedRange(conceptModel_Concepts_Includes_ItemsToAdd);
             IncludeRepository.UpdateSterilisedRange(conceptModel_Concepts_Includes_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            IncludeRepository.UpdateSterilisedRange(conceptModel_Concepts_Includes_ItemsToRemove);
 
             // populate keys for Concepts.Qualifiers (Level 4)
             PopulateConcepts_QualifiersKeys(newConceptModelAggregates);
@@ -954,9 +946,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Qualifier> conceptModel_Concepts_Qualifiers_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Qualifier> conceptModel_Concepts_Qualifiers_ItemsToRemove);
 
-            // perform additions and updates for Concepts.Qualifiers (Level 4)
+            // perform sterile additions and updates for Concepts.Qualifiers (Level 4) - extra keys will be added in a later pass where appropriate
             QualifierRepository.AddSterilisedRange(conceptModel_Concepts_Qualifiers_ItemsToAdd);
             QualifierRepository.UpdateSterilisedRange(conceptModel_Concepts_Qualifiers_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            QualifierRepository.UpdateSterilisedRange(conceptModel_Concepts_Qualifiers_ItemsToRemove);
 
             // populate keys for Concepts.PropertyFamilies (Level 4)
             PopulateConcepts_PropertyFamiliesKeys(newConceptModelAggregates);
@@ -974,9 +968,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptPropertyFamily> conceptModel_Concepts_PropertyFamilies_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptPropertyFamily> conceptModel_Concepts_PropertyFamilies_ItemsToRemove);
 
-            // perform additions and updates for Concepts.PropertyFamilies (Level 4)
+            // perform sterile additions and updates for Concepts.PropertyFamilies (Level 4) - extra keys will be added in a later pass where appropriate
             ConceptPropertyFamilyRepository.AddSterilisedRange(conceptModel_Concepts_PropertyFamilies_ItemsToAdd);
             ConceptPropertyFamilyRepository.UpdateSterilisedRange(conceptModel_Concepts_PropertyFamilies_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            ConceptPropertyFamilyRepository.UpdateSterilisedRange(conceptModel_Concepts_PropertyFamilies_ItemsToRemove);
 
             // populate keys for Concepts.UniqueKeys (Level 4)
             PopulateConcepts_UniqueKeysKeys(newConceptModelAggregates);
@@ -994,9 +990,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptUniqueKey> conceptModel_Concepts_UniqueKeys_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptUniqueKey> conceptModel_Concepts_UniqueKeys_ItemsToRemove);
 
-            // perform additions and updates for Concepts.UniqueKeys (Level 4)
+            // perform sterile additions and updates for Concepts.UniqueKeys (Level 4) - extra keys will be added in a later pass where appropriate
             ConceptUniqueKeyRepository.AddSterilisedRange(conceptModel_Concepts_UniqueKeys_ItemsToAdd);
             ConceptUniqueKeyRepository.UpdateSterilisedRange(conceptModel_Concepts_UniqueKeys_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            ConceptUniqueKeyRepository.UpdateSterilisedRange(conceptModel_Concepts_UniqueKeys_ItemsToRemove);
 
             // populate keys for Concepts.SubTypes (Level 4)
             PopulateConcepts_SubTypesKeys(newConceptModelAggregates);
@@ -1014,9 +1012,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptSubType> conceptModel_Concepts_SubTypes_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptSubType> conceptModel_Concepts_SubTypes_ItemsToRemove);
 
-            // perform additions and updates for Concepts.SubTypes (Level 4)
+            // perform sterile additions and updates for Concepts.SubTypes (Level 4) - extra keys will be added in a later pass where appropriate
             ConceptSubTypeRepository.AddSterilisedRange(conceptModel_Concepts_SubTypes_ItemsToAdd);
             ConceptSubTypeRepository.UpdateSterilisedRange(conceptModel_Concepts_SubTypes_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            ConceptSubTypeRepository.UpdateSterilisedRange(conceptModel_Concepts_SubTypes_ItemsToRemove);
 
             //-------
             // Save Level 4
@@ -1029,14 +1029,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 4 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 4 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            PopulateConcepts_PropertyFamiliesKeys(newConceptModelAggregates);
-            PopulateConcepts_UniqueKeysKeys(newConceptModelAggregates);
-            PopulateConcepts_SubTypesKeys(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 4 items to child objects
             PropagateConcepts_PropertyFamiliesKeys(newConceptModelAggregates);
             PropagateConcepts_UniqueKeysKeys(newConceptModelAggregates);
@@ -1064,9 +1057,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptUniqueKeyPropertyFamilyRef> conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptUniqueKeyPropertyFamilyRef> conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToRemove);
 
-            // perform additions and updates for Concepts.UniqueKeys.PropertyFamilyRefs (Level 5)
+            // perform sterile additions and updates for Concepts.UniqueKeys.PropertyFamilyRefs (Level 5) - extra keys will be added in a later pass where appropriate
             ConceptUniqueKeyPropertyFamilyRefRepository.AddSterilisedRange(conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToAdd);
             ConceptUniqueKeyPropertyFamilyRefRepository.UpdateSterilisedRange(conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            ConceptUniqueKeyPropertyFamilyRefRepository.UpdateSterilisedRange(conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToRemove);
 
             // populate keys for Concepts.SubTypes.PropertyFamilyRefs (Level 5)
             PopulateConcepts_SubTypes_PropertyFamilyRefsKeys(newConceptModelAggregates);
@@ -1086,9 +1081,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptSubTypePropertyFamilyRef> conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptSubTypePropertyFamilyRef> conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToRemove);
 
-            // perform additions and updates for Concepts.SubTypes.PropertyFamilyRefs (Level 5)
+            // perform sterile additions and updates for Concepts.SubTypes.PropertyFamilyRefs (Level 5) - extra keys will be added in a later pass where appropriate
             ConceptSubTypePropertyFamilyRefRepository.AddSterilisedRange(conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToAdd);
             ConceptSubTypePropertyFamilyRefRepository.UpdateSterilisedRange(conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            ConceptSubTypePropertyFamilyRefRepository.UpdateSterilisedRange(conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToRemove);
 
             // populate keys for Concepts.Properties (Level 5)
             PopulateConcepts_PropertiesKeys(newConceptModelAggregates);
@@ -1106,9 +1103,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptRef> conceptModel_Concepts_Properties_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptRef> conceptModel_Concepts_Properties_ItemsToRemove);
 
-            // perform additions and updates for Concepts.Properties (Level 5)
+            // perform sterile additions and updates for Concepts.Properties (Level 5) - extra keys will be added in a later pass where appropriate
             ConceptRefRepository.AddSterilisedRange(conceptModel_Concepts_Properties_ItemsToAdd);
             ConceptRefRepository.UpdateSterilisedRange(conceptModel_Concepts_Properties_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            ConceptRefRepository.UpdateSterilisedRange(conceptModel_Concepts_Properties_ItemsToRemove);
 
             //-------
             // Save Level 5
@@ -1357,9 +1356,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptModel> conceptModel_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptModel> conceptModel_ItemsToRemove);
 
-            // perform additions and updates for ConceptModel (Aggregate Root)
+            // perform sterile additions and updates for ConceptModel (Aggregate Root) - extra keys will be added in a later pass where appropriate
             AddSterilisedRange(conceptModel_ItemsToAdd);
             await UpdateSterilisedRangeAsync(conceptModel_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await UpdateSterilisedRangeAsync(conceptModel_ItemsToRemove);
 
             //-------
             // Save Level 0
@@ -1372,12 +1373,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 0 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 0 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            await PopulateConceptModelKeysAsync(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 0 items to child objects
             PropagateConceptModelKeys(newConceptModelAggregates);
 
@@ -1399,9 +1395,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.DataType> conceptModel_DataTypes_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.DataType> conceptModel_DataTypes_ItemsToRemove);
 
-            // perform additions and updates for DataTypes (Level 1)
+            // perform sterile additions and updates for DataTypes (Level 1) - extra keys will be added in a later pass where appropriate
             DataTypeRepository.AddSterilisedRange(conceptModel_DataTypes_ItemsToAdd);
             await DataTypeRepository.UpdateSterilisedRangeAsync(conceptModel_DataTypes_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await DataTypeRepository.UpdateSterilisedRangeAsync(conceptModel_DataTypes_ItemsToRemove);
 
             //-------
             // Save Level 1
@@ -1414,12 +1412,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 1 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 1 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            await PopulateDataTypesKeysAsync(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 1 items to child objects
             PropagateDataTypesKeys(newConceptModelAggregates);
 
@@ -1441,9 +1434,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Enumeration> conceptModel_Enumerations_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Enumeration> conceptModel_Enumerations_ItemsToRemove);
 
-            // perform additions and updates for Enumerations (Level 2)
+            // perform sterile additions and updates for Enumerations (Level 2) - extra keys will be added in a later pass where appropriate
             EnumerationRepository.AddSterilisedRange(conceptModel_Enumerations_ItemsToAdd);
             await EnumerationRepository.UpdateSterilisedRangeAsync(conceptModel_Enumerations_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await EnumerationRepository.UpdateSterilisedRangeAsync(conceptModel_Enumerations_ItemsToRemove);
 
             //-------
             // Save Level 2
@@ -1456,12 +1451,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 2 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 2 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            await PopulateEnumerationsKeysAsync(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 2 items to child objects
             PropagateEnumerationsKeys(newConceptModelAggregates);
 
@@ -1485,9 +1475,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.EnumerationMember> conceptModel_Enumerations_EnumeratedValues_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.EnumerationMember> conceptModel_Enumerations_EnumeratedValues_ItemsToRemove);
 
-            // perform additions and updates for Enumerations.EnumeratedValues (Level 3)
+            // perform sterile additions and updates for Enumerations.EnumeratedValues (Level 3) - extra keys will be added in a later pass where appropriate
             EnumerationMemberRepository.AddSterilisedRange(conceptModel_Enumerations_EnumeratedValues_ItemsToAdd);
             await EnumerationMemberRepository.UpdateSterilisedRangeAsync(conceptModel_Enumerations_EnumeratedValues_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await EnumerationMemberRepository.UpdateSterilisedRangeAsync(conceptModel_Enumerations_EnumeratedValues_ItemsToRemove);
 
             // populate keys for Concepts (Level 3)
             await PopulateConceptsKeysAsync(newConceptModelAggregates);
@@ -1503,9 +1495,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Concept> conceptModel_Concepts_ItemsToRemove);
 
-            // perform additions and updates for Concepts (Level 3)
+            // perform sterile additions and updates for Concepts (Level 3) - extra keys will be added in a later pass where appropriate
             ConceptRepository.AddSterilisedRange(conceptModel_Concepts_ItemsToAdd);
             await ConceptRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await ConceptRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_ItemsToRemove);
             
             //-------
             // Save Level 3
@@ -1518,12 +1512,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 3 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 3 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            await PopulateConceptsKeysAsync(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 3 items to child objects
             PropagateConceptsKeys(newConceptModelAggregates);
 
@@ -1547,9 +1536,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Include> conceptModel_Concepts_Includes_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Include> conceptModel_Concepts_Includes_ItemsToRemove);
 
-            // perform additions and updates for Concepts.Includes (Level 4)
+            // perform sterile additions and updates for Concepts.Includes (Level 4) - extra keys will be added in a later pass where appropriate
             IncludeRepository.AddSterilisedRange(conceptModel_Concepts_Includes_ItemsToAdd);
             await IncludeRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_Includes_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await IncludeRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_Includes_ItemsToRemove);
 
             // populate keys for Concepts.Qualifiers (Level 4)
             await PopulateConcepts_QualifiersKeysAsync(newConceptModelAggregates);
@@ -1567,9 +1558,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.Qualifier> conceptModel_Concepts_Qualifiers_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.Qualifier> conceptModel_Concepts_Qualifiers_ItemsToRemove);
 
-            // perform additions and updates for Concepts.Qualifiers (Level 4)
+            // perform sterile additions and updates for Concepts.Qualifiers (Level 4) - extra keys will be added in a later pass where appropriate
             QualifierRepository.AddSterilisedRange(conceptModel_Concepts_Qualifiers_ItemsToAdd);
             await QualifierRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_Qualifiers_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await QualifierRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_Qualifiers_ItemsToRemove);
 
             // populate keys for Concepts.PropertyFamilies (Level 4)
             await PopulateConcepts_PropertyFamiliesKeysAsync(newConceptModelAggregates);
@@ -1587,9 +1580,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptPropertyFamily> conceptModel_Concepts_PropertyFamilies_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptPropertyFamily> conceptModel_Concepts_PropertyFamilies_ItemsToRemove);
 
-            // perform additions and updates for Concepts.PropertyFamilies (Level 4)
+            // perform sterile additions and updates for Concepts.PropertyFamilies (Level 4) - extra keys will be added in a later pass where appropriate
             ConceptPropertyFamilyRepository.AddSterilisedRange(conceptModel_Concepts_PropertyFamilies_ItemsToAdd);
             await ConceptPropertyFamilyRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_PropertyFamilies_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await ConceptPropertyFamilyRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_PropertyFamilies_ItemsToRemove);
 
             // populate keys for Concepts.UniqueKeys (Level 4)
             await PopulateConcepts_UniqueKeysKeysAsync(newConceptModelAggregates);
@@ -1607,9 +1602,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptUniqueKey> conceptModel_Concepts_UniqueKeys_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptUniqueKey> conceptModel_Concepts_UniqueKeys_ItemsToRemove);
 
-            // perform additions and updates for Concepts.UniqueKeys (Level 4)
+            // perform sterile additions and updates for Concepts.UniqueKeys (Level 4) - extra keys will be added in a later pass where appropriate
             ConceptUniqueKeyRepository.AddSterilisedRange(conceptModel_Concepts_UniqueKeys_ItemsToAdd);
             await ConceptUniqueKeyRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_UniqueKeys_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await ConceptUniqueKeyRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_UniqueKeys_ItemsToRemove);
 
             // populate keys for Concepts.SubTypes (Level 4)
             await PopulateConcepts_SubTypesKeysAsync(newConceptModelAggregates);
@@ -1627,9 +1624,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptSubType> conceptModel_Concepts_SubTypes_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptSubType> conceptModel_Concepts_SubTypes_ItemsToRemove);
 
-            // perform additions and updates for Concepts.SubTypes (Level 4)
+            // perform sterile additions and updates for Concepts.SubTypes (Level 4) - extra keys will be added in a later pass where appropriate
             ConceptSubTypeRepository.AddSterilisedRange(conceptModel_Concepts_SubTypes_ItemsToAdd);
             await ConceptSubTypeRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_SubTypes_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await ConceptSubTypeRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_SubTypes_ItemsToRemove);
 
             //-------
             // Save Level 4
@@ -1642,14 +1641,7 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
             // Handle Level 4 POST SAVE
             //-------
 
-            /*
             // the act of saving means all newly added Level 4 items will now have unique keys.
-            // ensure newly allocated keys are populated
-            await PopulateConcepts_PropertyFamiliesKeysAsync(newConceptModelAggregates);
-            await PopulateConcepts_UniqueKeysKeysAsync(newConceptModelAggregates);
-            await PopulateConcepts_SubTypesKeysAsync(newConceptModelAggregates);
-            */
-
             // propagate newly allocated keys of Level 4 items to child objects
             PropagateConcepts_PropertyFamiliesKeys(newConceptModelAggregates);
             PropagateConcepts_UniqueKeysKeys(newConceptModelAggregates);
@@ -1677,9 +1669,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptUniqueKeyPropertyFamilyRef> conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptUniqueKeyPropertyFamilyRef> conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToRemove);
 
-            // perform additions and updates for Concepts.UniqueKeys.PropertyFamilyRefs (Level 5)
+            // perform sterile additions and updates for Concepts.UniqueKeys.PropertyFamilyRefs (Level 5) - extra keys will be added in a later pass where appropriate
             ConceptUniqueKeyPropertyFamilyRefRepository.AddSterilisedRange(conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToAdd);
             await ConceptUniqueKeyPropertyFamilyRefRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await ConceptUniqueKeyPropertyFamilyRefRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_UniqueKeys_PropertyFamilyRefs_ItemsToRemove);
 
             // populate keys for Concepts.SubTypes.PropertyFamilyRefs (Level 5)
             await PopulateConcepts_SubTypes_PropertyFamilyRefsKeysAsync(newConceptModelAggregates);
@@ -1699,9 +1693,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptSubTypePropertyFamilyRef> conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptSubTypePropertyFamilyRef> conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToRemove);
 
-            // perform additions and updates for Concepts.SubTypes.PropertyFamilyRefs (Level 5)
+            // perform sterile additions and updates for Concepts.SubTypes.PropertyFamilyRefs (Level 5) - extra keys will be added in a later pass where appropriate
             ConceptSubTypePropertyFamilyRefRepository.AddSterilisedRange(conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToAdd);
             await ConceptSubTypePropertyFamilyRefRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await ConceptSubTypePropertyFamilyRefRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_SubTypes_PropertyFamilyRefs_ItemsToRemove);
 
             // populate keys for Concepts.Properties (Level 5)
             await PopulateConcepts_PropertiesKeysAsync(newConceptModelAggregates);
@@ -1719,9 +1715,11 @@ namespace ConceptMeta.ConceptMetaDb.BlueprintRepositories
                 out IEnumerable<BlueprintModels.ConceptRef> conceptModel_Concepts_Properties_ItemsToUpdate2,
                 out IEnumerable<BlueprintModels.ConceptRef> conceptModel_Concepts_Properties_ItemsToRemove);
 
-            // perform additions and updates for Concepts.Properties (Level 5)
+            // perform sterile additions and updates for Concepts.Properties (Level 5) - extra keys will be added in a later pass where appropriate
             ConceptRefRepository.AddSterilisedRange(conceptModel_Concepts_Properties_ItemsToAdd);
             await ConceptRefRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_Properties_ItemsToUpdate1);
+            // and sterilise the items we are due to remove, removing keys that would otherwise prevent deletion of the items they reference
+            await ConceptRefRepository.UpdateSterilisedRangeAsync(conceptModel_Concepts_Properties_ItemsToRemove);
 
             //-------
             // Save Level 5
